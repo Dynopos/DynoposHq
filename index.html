@@ -8,6 +8,12 @@
 <link rel="canonical" href="https://dynopos.my/">
 <meta name="msvalidate.01" content="362FDA5B763C6118FFC59194201DF5EF" />
 
+<meta name="geo.region" content="MY">
+<meta name="geo.placename" content="Malaysia">
+<meta name="language" content="Malay">
+
+<link rel="preload" as="image" href="assets/imin-terminal.webp" fetchpriority="high">
+
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ms_MY">
 <meta property="og:site_name" content="DynoPOS">
@@ -15,6 +21,8 @@
 <meta property="og:description" content="Sistem POS dipercayai 8,600+ peniaga Malaysia (dahulu dikenali sebagai Limapos). Sekali bayar, tiada caj bulanan, siap pasang &amp; training di kedai.">
 <meta property="og:url" content="https://dynopos.my/">
 <meta property="og:image" content="https://dynopos.my/assets/hero-bg.jpg">
+<meta property="og:image:width" content="1402">
+<meta property="og:image:height" content="1122">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DynoPOS — Sistem POS Terbaik Malaysia untuk Retail &amp; F&amp;B">
 <meta name="twitter:description" content="Sistem POS dipercayai 8,600+ peniaga Malaysia (dahulu dikenali sebagai Limapos). Sekali bayar, tiada caj bulanan.">
@@ -29,7 +37,18 @@
   "url": "https://dynopos.my/",
   "logo": "https://dynopos.my/assets/dyno-logo.jpg",
   "description": "Sistem POS moden untuk peniaga retail dan F&B di Malaysia, dipercayai lebih kurang 8,600 pelanggan sedia ada.",
-  "areaServed": "MY",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Malaysia"
+  },
+  "priceRange": "RM1,350 - RM2,650",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+60-11-1149-6842",
+    "contactType": "sales",
+    "areaServed": "MY",
+    "availableLanguage": ["ms", "en"]
+  },
   "sameAs": []
 }
 </script>
@@ -224,6 +243,22 @@
   .ticket p{color:var(--slate); font-size:14.5px; line-height:1.6; margin:0;}
   .ticket .ic{font-size:26px; margin-bottom:6px; display:block;}
 
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px; display:grid; gap:14px;}
+  .faq-item{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--r-md);
+    padding:4px 24px; box-shadow:var(--shadow);
+  }
+  .faq-item summary{
+    cursor:pointer; list-style:none; padding:18px 0;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+"; font-size:22px; color:var(--teal); flex:none;}
+  .faq-item[open] summary::after{content:"–";}
+  .faq-item p{color:var(--slate); font-size:14.5px; line-height:1.65; margin:0 0 20px;}
+
   /* ---------- PAKEJ (receipt-style pricing) ---------- */
   .pakej-group-label{
     font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600;
@@ -393,7 +428,7 @@
 <header>
   <div class="nav">
     <div class="brand">
-      <img src="assets/dyno-logo.jpg" alt="Logo DynoPOS">
+      <img src="assets/dyno-logo.jpg" alt="Logo DynoPOS" width="447" height="414" decoding="async">
       <span>DynoPOS</span>
     </div>
     <nav class="navlinks">
@@ -403,6 +438,7 @@
       <a href="#industri">Industri</a>
       <a href="#tentang">Tentang</a>
       <a href="#blog">Blog</a>
+      <a href="#faq">FAQ</a>
       <a href="/pos-system-malaysia/">Panduan POS</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="https://www.wasap.my/601111496842/Saya%20berminat%20dengan%20DynoPOS" target="_blank" rel="noopener">WhatsApp Kami</a>
@@ -431,7 +467,7 @@
 
     <div class="product-shot">
       <div class="glow" aria-hidden="true"></div>
-      <img src="assets/imin-terminal.webp" alt="Terminal POS 3D DynoPOS berskrin sentuh dengan printer resit">
+      <img src="assets/imin-terminal.webp" alt="Terminal POS 3D DynoPOS berskrin sentuh dengan printer resit" width="3000" height="3000" fetchpriority="high" decoding="async">
       <div class="product-badge"><span class="dot"></span> Jualan hari ini · Live</div>
     </div>
   </div>
@@ -465,9 +501,9 @@
       </div>
     </div>
     <div class="promo-strip reveal">
-      <img src="assets/promo-problem-solution.jpg" alt="Masalah beli sistem POS mahal tapi pekerja tak reti guna, DynoPOS sebagai penyelesaian">
-      <img src="assets/promo-setup-training.jpg" alt="DynoPOS siap pasang, setup dan training di kedai">
-      <img src="assets/promo-rm200-compare.jpg" alt="Perbandingan bayaran bulanan berbanding sekali bayar DynoPOS">
+      <img src="assets/promo-problem-solution.jpg" alt="Masalah beli sistem POS mahal tapi pekerja tak reti guna, DynoPOS sebagai penyelesaian" width="1254" height="1254" loading="lazy" decoding="async">
+      <img src="assets/promo-setup-training.jpg" alt="DynoPOS siap pasang, setup dan training di kedai" width="1024" height="1536" loading="lazy" decoding="async">
+      <img src="assets/promo-rm200-compare.jpg" alt="Perbandingan bayaran bulanan berbanding sekali bayar DynoPOS" width="1086" height="1448" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -483,7 +519,7 @@
     <h3 class="pakej-group-label">🏪 Pakej Retail</h3>
     <div class="pakej-panel" id="retail">
       <div class="price-receipt reveal">
-        <div class="pr-photo"><img src="assets/pkg-retail-basic.jpg" alt="Set Pakej Retail Basic DynoPOS — monitor, printer resit, cash drawer, barcode scanner"></div>
+        <div class="pr-photo"><img src="assets/pkg-retail-basic.jpg" alt="Set Pakej Retail Basic DynoPOS — monitor, printer resit, cash drawer, barcode scanner" width="1024" height="1536" loading="lazy" decoding="async"></div>
         <div class="pr-head">
           <span class="pr-eyebrow">Retail · No. 01</span>
           <h3>Retail Basic</h3>
@@ -503,7 +539,7 @@
       </div>
 
       <div class="price-receipt reveal">
-        <div class="pr-photo"><img src="assets/pkg-retail-complete.jpg" alt="Set Pakej Retail Complete DynoPOS — lengkap dengan barcode printer"></div>
+        <div class="pr-photo"><img src="assets/pkg-retail-complete.jpg" alt="Set Pakej Retail Complete DynoPOS — lengkap dengan barcode printer" width="1024" height="1536" loading="lazy" decoding="async"></div>
         <div class="pr-head">
           <span class="pr-eyebrow">Retail · No. 02</span>
           <h3>Retail + Barcode Printer</h3>
@@ -526,7 +562,7 @@
     <h3 class="pakej-group-label">🍽 Pakej F&amp;B</h3>
     <div class="pakej-panel" id="fnb">
       <div class="price-receipt reveal">
-        <div class="pr-photo"><img src="assets/fnb-single-58mm.jpg" alt="Pakej Android Single Screen DynoPOS dengan printer 58mm"></div>
+        <div class="pr-photo"><img src="assets/fnb-single-58mm.jpg" alt="Pakej Android Single Screen DynoPOS dengan printer 58mm" width="1280" height="961" loading="lazy" decoding="async"></div>
         <div class="pr-head">
           <span class="pr-eyebrow">F&amp;B · No. 01</span>
           <h3>F&amp;B Single Screen 58mm</h3>
@@ -547,7 +583,7 @@
 
       <div class="price-receipt popular reveal">
         <div class="pop-flag">Popular</div>
-        <div class="pr-photo"><img src="assets/fnb-single-80mm.jpg" alt="Pakej Android Single Screen DynoPOS dengan printer 80mm"></div>
+        <div class="pr-photo"><img src="assets/fnb-single-80mm.jpg" alt="Pakej Android Single Screen DynoPOS dengan printer 80mm" width="764" height="1080" loading="lazy" decoding="async"></div>
         <div class="pr-head">
           <span class="pr-eyebrow">F&amp;B · No. 02</span>
           <h3>F&amp;B Single Screen 80mm</h3>
@@ -567,7 +603,7 @@
       </div>
 
       <div class="price-receipt reveal">
-        <div class="pr-photo"><img src="assets/pkg-fnb-dual.jpg" alt="Set Pakej F&B Dual Screen DynoPOS dengan paparan pelanggan"></div>
+        <div class="pr-photo"><img src="assets/pkg-fnb-dual.jpg" alt="Set Pakej F&B Dual Screen DynoPOS dengan paparan pelanggan" width="1024" height="1535" loading="lazy" decoding="async"></div>
         <div class="pr-head">
           <span class="pr-eyebrow">F&amp;B · No. 03</span>
           <h3>F&amp;B Dual Screen</h3>
@@ -600,47 +636,47 @@
     </div>
     <div class="gallery reveal">
       <figure class="g-item g-tall">
-        <img src="assets/shop-counter.jpg" alt="Kaunter DynoPOS sedang digunakan di kedai runcit di Kelantan">
+        <img src="assets/shop-counter.jpg" alt="Kaunter DynoPOS sedang digunakan di kedai runcit di Kelantan" width="1400" height="1050" loading="lazy" decoding="async">
         <figcaption>Kaunter DynoPOS beroperasi di kedai runcit</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/pos-terminal.webp" alt="Terminal skrin sentuh DynoPOS">
+        <img src="assets/pos-terminal.webp" alt="Terminal skrin sentuh DynoPOS" width="800" height="800" loading="lazy" decoding="async">
         <figcaption>Terminal skrin sentuh 15"</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/dell-screen.jpg" alt="Antara muka sistem DynoPOS di kaunter kedai runcit">
+        <img src="assets/dell-screen.jpg" alt="Antara muka sistem DynoPOS di kaunter kedai runcit" width="1280" height="963" loading="lazy" decoding="async">
         <figcaption>Antara muka jualan — ringkas &amp; jelas</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/receipts.jpg" alt="Resit dicetak automatik oleh sistem DynoPOS">
+        <img src="assets/receipts.jpg" alt="Resit dicetak automatik oleh sistem DynoPOS" width="720" height="1280" loading="lazy" decoding="async">
         <figcaption>Resit &amp; slip dapur automatik</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/imin-terminal.webp" alt="Pilihan terminal POS iMin untuk DynoPOS">
+        <img src="assets/imin-terminal.webp" alt="Pilihan terminal POS iMin untuk DynoPOS" width="3000" height="3000" loading="lazy" decoding="async">
         <figcaption>Pilihan perkakasan mengikut keperluan kedai</figcaption>
       </figure>
       <figure class="g-item g-tall">
-        <img src="assets/swan-cafe-front.jpg" alt="Terminal DynoPOS beroperasi di kaunter Swan Cafe">
+        <img src="assets/swan-cafe-front.jpg" alt="Terminal DynoPOS beroperasi di kaunter Swan Cafe" width="1296" height="1214" loading="lazy" decoding="async">
         <figcaption>DynoPOS beroperasi di Swan Cafe</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/swan-cafe-back.jpg" alt="Susunan kaunter DynoPOS di Swan Cafe">
+        <img src="assets/swan-cafe-back.jpg" alt="Susunan kaunter DynoPOS di Swan Cafe" width="1448" height="1086" loading="lazy" decoding="async">
         <figcaption>Susunan kaunter yang kemas &amp; rapi</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/retail-checkout.jpg" alt="Kaunter DynoPOS di kedai runcit dengan pelbagai kaedah pembayaran">
+        <img src="assets/retail-checkout.jpg" alt="Kaunter DynoPOS di kedai runcit dengan pelbagai kaedah pembayaran" width="1536" height="1024" loading="lazy" decoding="async">
         <figcaption>Sesuai untuk kedai runcit &amp; supermarket</figcaption>
       </figure>
       <figure class="g-item g-tall">
-        <img src="assets/fnb-cafe-lifestyle.jpg" alt="Terminal DynoPOS di kaunter cafe dengan pelanggan duduk makan">
+        <img src="assets/fnb-cafe-lifestyle.jpg" alt="Terminal DynoPOS di kaunter cafe dengan pelanggan duduk makan" width="607" height="1080" loading="lazy" decoding="async">
         <figcaption>DynoPOS di kaunter cafe</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/fnb-restaurant-install.jpg" alt="Terminal DynoPOS terpasang di restoran">
+        <img src="assets/fnb-restaurant-install.jpg" alt="Terminal DynoPOS terpasang di restoran" width="1080" height="607" loading="lazy" decoding="async">
         <figcaption>Terpasang di restoran sebenar</figcaption>
       </figure>
       <figure class="g-item">
-        <img src="assets/fnb-finedining-install.jpg" alt="Terminal DynoPOS di restoran fine dining">
+        <img src="assets/fnb-finedining-install.jpg" alt="Terminal DynoPOS di restoran fine dining" width="1080" height="607" loading="lazy" decoding="async">
         <figcaption>Sesuai untuk restoran premium</figcaption>
       </figure>
     </div>
@@ -673,7 +709,7 @@
 <section class="pad" id="tentang">
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <img src="assets/shop-counter.jpg" alt="Kaunter DynoPOS sedang digunakan di kedai runcit">
+      <img src="assets/shop-counter.jpg" alt="Kaunter DynoPOS sedang digunakan di kedai runcit" width="1400" height="1050" loading="lazy" decoding="async">
       <div class="float-card"><span class="dot"></span> Jualan hari ini dikemaskini masa nyata</div>
     </div>
     <div class="reveal">
@@ -690,14 +726,14 @@
       </ul>
     </div>
     <div class="promo-banner reveal" style="grid-column:1/-1;">
-      <img src="assets/promo-zero-to-hero.jpg" alt="Panduan Zero to Hero POS Retail — mulakan kedai moden dengan sistem DynoPOS">
+      <img src="assets/promo-zero-to-hero.jpg" alt="Panduan Zero to Hero POS Retail — mulakan kedai moden dengan sistem DynoPOS" width="1024" height="1536" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
 <section class="brand-strip">
   <div class="wrap reveal">
-    <img src="assets/brand-card.jpg" alt="DynoPOS Technologies — Smart Solutions. Real Impact.">
+    <img src="assets/brand-card.jpg" alt="DynoPOS Technologies — Smart Solutions. Real Impact." width="1659" height="948" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -724,11 +760,104 @@
         <a href="ebook.html" class="btn btn-primary">Baca Ebook Percuma →</a>
       </div>
       <div class="ebook-preview">
-        <img src="cover.png" alt="Kulit ebook TikTok Affiliate" loading="lazy">
+        <img src="cover.png" alt="Kulit ebook TikTok Affiliate" width="1055" height="1491" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
+
+<section class="pad" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Soalan Lazim</span>
+      <h2>Soalan yang Selalu Ditanya</h2>
+      <p>Tak jumpa jawapan yang dicari? WhatsApp kami terus, tiada kos untuk bertanya.</p>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>Adakah DynoPOS kena bayar bulanan?</summary>
+        <p>Tidak. DynoPOS menggunakan model sekali bayar — tiada caj subscription bulanan dan tiada kontrak panjang. Sesuai untuk peniaga yang mahu kawal cashflow sendiri.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Berapa harga pakej DynoPOS?</summary>
+        <p>Harga bermula RM1,350 untuk pakej Retail Basic / F&amp;B Basic, sehingga RM2,650 untuk pakej F&amp;B Dual Screen — sekali bayar sahaja. Harga tertakluk kepada pakej, lokasi pemasangan dan keperluan tambahan.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apa yang termasuk dalam setiap pakej?</summary>
+        <p>Setiap pakej termasuk sistem kaunter jualan, printer resit, cash drawer, serta pemasangan dan training di kedai anda. Pakej tertentu turut termasuk barcode scanner atau printer resit dapur (KOT) mengikut keperluan retail atau F&amp;B.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Adakah DynoPOS sesuai untuk jenis perniagaan saya?</summary>
+        <p>Ya. DynoPOS digunakan oleh kedai runcit, mini market, butik, kedai hardware, kedai vape, kedai kosmetik, restoran, cafe, warung dan food court di seluruh Malaysia.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Ada support lepas pemasangan?</summary>
+        <p>Ada. Team DynoPOS sedia membantu dengan support teknikal berterusan selepas sistem dipasang, untuk pastikan operasi kedai anda berjalan lancar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Macam mana nak mula dengan DynoPOS?</summary>
+        <p>Klik butang WhatsApp di mana-mana sahaja pada laman ini dan team DynoPOS akan cadangkan pakej yang sesuai untuk bisnes anda — tiada kos untuk bertanya.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Adakah DynoPOS kena bayar bulanan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak. DynoPOS menggunakan model sekali bayar — tiada caj subscription bulanan dan tiada kontrak panjang."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Berapa harga pakej DynoPOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Harga bermula RM1,350 untuk pakej Retail Basic / F&B Basic, sehingga RM2,650 untuk pakej F&B Dual Screen — sekali bayar sahaja."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa yang termasuk dalam setiap pakej?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Setiap pakej termasuk sistem kaunter jualan, printer resit, cash drawer, serta pemasangan dan training di kedai anda. Pakej tertentu turut termasuk barcode scanner atau printer resit dapur (KOT)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Adakah DynoPOS sesuai untuk jenis perniagaan saya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. DynoPOS digunakan oleh kedai runcit, mini market, butik, kedai hardware, kedai vape, kedai kosmetik, restoran, cafe, warung dan food court di seluruh Malaysia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ada support lepas pemasangan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ada. Team DynoPOS sedia membantu dengan support teknikal berterusan selepas sistem dipasang."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Macam mana nak mula dengan DynoPOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Klik butang WhatsApp di mana-mana sahaja pada laman ini dan team DynoPOS akan cadangkan pakej yang sesuai untuk bisnes anda."
+      }
+    }
+  ]
+}
+</script>
 
 <section class="cta-band">
   <div class="wrap reveal">
@@ -742,7 +871,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="assets/dyno-logo.jpg" alt="Logo DynoPOS">
+        <img src="assets/dyno-logo.jpg" alt="Logo DynoPOS" width="447" height="414" loading="lazy" decoding="async">
         <span>DynoPOS</span>
       </div>
       <div class="foot-links">
@@ -752,6 +881,7 @@
         <a href="#industri">Industri</a>
         <a href="#tentang">Tentang</a>
         <a href="#blog">Blog</a>
+        <a href="#faq">FAQ</a>
         <a href="/pos-system-malaysia/">Panduan POS</a>
       </div>
     </div>

@@ -1,0 +1,41 @@
+# DynoPOS
+
+> DynoPOS (dahulu dikenali sebagai Limapos) ialah sistem Point-of-Sale (POS) untuk perniagaan retail dan F&B di Malaysia, dipercayai oleh 8,600+ peniaga. Model harga sekali bayar (one-time purchase) — tiada caj langganan bulanan. Setiap pakej termasuk pemasangan dan training di kedai pelanggan, serta support teknikal selepas pemasangan.
+
+DynoPOS menjual pakej perkakasan + perisian POS siap pasang untuk kedai runcit, mini market, butik, restoran, cafe, warung dan food court di seluruh Malaysia. Harga bermula RM1,350 (pakej Retail Basic / F&B Basic) sehingga RM2,650 (pakej F&B Dual Screen), sekali bayar sahaja.
+
+Hubungi: WhatsApp +60 11-1149 6842 (https://www.wasap.my/601111496842)
+
+## Laman Utama
+
+- [DynoPOS — Sistem POS Terbaik Malaysia untuk Retail & F&B](https://dynopos.my/): Halaman utama — pakej harga, produk, industri yang disokong, dan sebab peniaga pilih DynoPOS.
+
+## Panduan & Perbandingan
+
+- [Sistem POS Malaysia — Panduan Lengkap 2026](https://dynopos.my/pos-system-malaysia/): Panduan memilih sistem POS di Malaysia — offline vs cloud, retail vs F&B, harga dan perbandingan jenama.
+- [Best POS System Malaysia 2026](https://dynopos.my/best-pos-system-malaysia-2026/): Senarai dan perbandingan sistem POS terbaik di Malaysia untuk retail & F&B.
+- [Offline POS System Malaysia 2026](https://dynopos.my/offline-pos-system-malaysia/): Kenapa keupayaan offline penting, dan senarai sistem POS yang boleh beroperasi tanpa internet.
+- [Harga Sistem POS Malaysia 2026](https://dynopos.my/pos-system-price-malaysia/): Panduan harga — sekali bayar vs subscription bulanan, dan senarai harga penuh pakej DynoPOS.
+- [POS System Sekali Bayar Malaysia](https://dynopos.my/pos-system-sekali-bayar/): Sistem POS sekali bayar — bayar sekali, milik selamanya, tiada subscription bulanan.
+- [POS System Murah & Mampu Milik Malaysia 2026](https://dynopos.my/pos-system-murah-malaysia/): Panduan elak "murah tapi mahal", senarai pakej DynoPOS bermula RM1,350.
+- [POS Tanpa Subscription](https://dynopos.my/pos-tanpa-subscription/): Sistem POS tanpa caj subscription bulanan untuk retail & F&B.
+
+## Mengikut Industri
+
+- [POS System F&B Malaysia](https://dynopos.my/pos-system-fnb-malaysia/): Sistem POS untuk restoran, cafe dan warung — order kaunter, resit dapur (KOT), pengurusan menu.
+- [POS System Retail Malaysia](https://dynopos.my/pos-system-retail-malaysia/): Sistem POS untuk kedai runcit, mini market dan butik — kawalan stok, barcode, cash drawer.
+
+## Mengikut Lokasi
+
+- [Sistem POS Kelantan](https://dynopos.my/pos-system-kelantan/): Pemasangan dan support tempatan untuk kedai runcit, mini market dan restoran di Kelantan.
+
+## Perbandingan Jenama
+
+- [StoreHub vs DynoPOS](https://dynopos.my/storehub-vs-dynopos/)
+- [AutoCount POS vs DynoPOS](https://dynopos.my/autocount-vs-dynopos/)
+- [SQL POS vs DynoPOS](https://dynopos.my/sql-pos-vs-dynopos/)
+- [Slurp POS vs DynoPOS](https://dynopos.my/slurp-vs-dynopos/)
+
+## Lain-lain
+
+- [Maklum Balas Pelanggan](https://dynopos.my/feedback.html): Testimoni dan maklum balas daripada pengguna DynoPOS sedia ada.
