@@ -114,6 +114,7 @@ section.pad{padding:72px 0;}
 .article li{margin-bottom:8px;}
 .article strong{color:var(--ink);}
 .article a{color:var(--teal-d); text-decoration:underline; text-underline-offset:2px;}
+.article-banner{width:100%; border-radius:var(--r-md); box-shadow:var(--shadow); margin:0 0 32px; display:block;}
 
 /* ---------- CARD GRID (cluster links) ---------- */
 .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;}
