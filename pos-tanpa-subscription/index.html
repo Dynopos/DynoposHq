@@ -17,196 +17,90 @@
   <meta property="og:site_name" content="Dynopos" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;900&family=Yellowtail&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#090b10;
-      --panel:#11151d;
-      --panel2:#161b25;
-      --text:#f7f8fb;
-      --muted:#aeb6c6;
-      --line:#272f3d;
-      --accent:#ff7a1a;
-      --accent2:#ff9d55;
-      --green:#27d17f;
-      --white:#fff;
-      --shadow:0 20px 70px rgba(0,0,0,.35);
-      --radius:22px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:
-        radial-gradient(circle at 15% 5%, rgba(255,122,26,.15), transparent 34%),
-        radial-gradient(circle at 85% 25%, rgba(255,157,85,.08), transparent 28%),
-        var(--bg);
-      color:var(--text);
-      line-height:1.55;
-    }
-    a{text-decoration:none;color:inherit}
-    .wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-    .nav{
-      position:sticky;top:0;z-index:50;
-      backdrop-filter:blur(14px);
-      background:rgba(9,11,16,.78);
-      border-bottom:1px solid rgba(255,255,255,.07);
-    }
-    .nav-in{height:72px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.6px}
-    .brand-mark{
-      width:34px;height:34px;border-radius:11px;
-      display:grid;place-items:center;
-      overflow:hidden;
-      box-shadow:0 8px 30px rgba(255,122,26,.28);
-    }
-    .brand-mark img{width:100%;height:100%;object-fit:cover;}
-    .nav-links{display:flex;gap:25px;align-items:center;color:#d7dbe4;font-size:14px}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:9px;
-      min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;
-      border:1px solid transparent;transition:.2s ease;cursor:pointer;
-    }
-    .btn:hover{transform:translateY(-1px)}
-    .btn-primary{background:linear-gradient(135deg,var(--accent),#ff5c00);color:white;box-shadow:0 12px 32px rgba(255,102,0,.22)}
-    .btn-ghost{border-color:#353d4c;background:rgba(255,255,255,.03);color:#f4f6fa}
-    .hero{padding:88px 0 64px}
-    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
-    .eyebrow{
-      display:inline-flex;align-items:center;gap:8px;
-      border:1px solid rgba(255,122,26,.3);
-      background:rgba(255,122,26,.09);
-      color:#ffc69d;border-radius:999px;padding:8px 12px;
-      font-size:13px;font-weight:800;
-    }
-    .eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-    h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3.3px;margin:20px 0 20px;max-width:840px}
-    .hero h1 em{font-style:normal;color:var(--accent2)}
-    .lead{font-size:20px;color:#c1c7d3;max-width:720px;margin:0 0 28px}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-    .micro{font-size:13px;color:#9199aa}
-    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
-    .trust{
-      padding:18px;border-radius:16px;background:rgba(255,255,255,.035);
-      border:1px solid rgba(255,255,255,.07)
-    }
-    .trust strong{display:block;font-size:23px;margin-bottom:2px}
-    .trust span{color:#9da5b4;font-size:13px}
-    .mock{
-      position:relative;padding:24px;border-radius:30px;
-      background:linear-gradient(160deg,#171c26,#0d1118);
-      border:1px solid #2b3341;box-shadow:var(--shadow);overflow:hidden
-    }
-    .mock:after{
-      content:"";position:absolute;inset:auto -90px -100px auto;width:250px;height:250px;
-      border-radius:50%;background:rgba(255,122,26,.16);filter:blur(10px)
-    }
-    .screen{
-      position:relative;z-index:1;border-radius:20px;background:#f8fafc;color:#131722;
-      padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.38)
-    }
-    .screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-    .screen-logo{font-weight:950;font-size:20px;color:#171a20}
-    .live{font-size:12px;background:#e9fff2;color:#138a4b;padding:5px 8px;border-radius:999px;font-weight:800}
-    .total{font-size:42px;font-weight:950;letter-spacing:-1.8px;margin:8px 0}
-    .tiny{font-size:12px;color:#7b8391}
-    .bars{height:118px;display:flex;align-items:flex-end;gap:8px;margin:22px 0 10px}
-    .bars i{flex:1;background:linear-gradient(#ff9f5b,#ff6a00);border-radius:8px 8px 4px 4px;display:block}
-    .bars i:nth-child(1){height:36%}.bars i:nth-child(2){height:58%}.bars i:nth-child(3){height:44%}
-    .bars i:nth-child(4){height:82%}.bars i:nth-child(5){height:70%}.bars i:nth-child(6){height:94%}.bars i:nth-child(7){height:76%}
-    .receipt{
-      position:absolute;right:22px;bottom:20px;z-index:3;width:190px;
-      background:white;color:#111827;border-radius:14px;padding:16px;
-      transform:rotate(3deg);box-shadow:0 18px 44px rgba(0,0,0,.28);font-size:12px
-    }
-    .receipt hr{border:none;border-top:1px dashed #c9ced7;margin:10px 0}
-    .receipt strong{font-size:16px}
-    section{padding:76px 0}
-    .section-kicker{color:#ffae72;font-weight:850;font-size:13px;text-transform:uppercase;letter-spacing:1.1px}
-    h2{font-size:clamp(31px,4vw,52px);letter-spacing:-2px;line-height:1.08;margin:10px 0 14px}
-    .section-lead{color:#aeb6c6;max-width:760px;font-size:17px;margin:0 0 32px}
-    .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-    .card.bad{opacity:.8}
-    .card.good{border-color:rgba(255,122,26,.5);box-shadow:0 20px 60px rgba(255,122,26,.08)}
-    .card h3{font-size:24px;margin:0 0 18px}
-    .checks{display:grid;gap:13px;margin:0;padding:0;list-style:none}
-    .checks li{display:flex;gap:11px;align-items:flex-start;color:#d5dae4}
-    .x,.ok{flex:0 0 23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
-    .x{background:rgba(255,80,80,.12);color:#ff7777}
-    .ok{background:rgba(39,209,127,.12);color:#49dc94}
-    .calc{
-      background:linear-gradient(160deg,#131922,#0d1118);
-      border:1px solid #29313f;border-radius:26px;padding:30px;
-      display:grid;grid-template-columns:1fr .9fr;gap:26px;align-items:center
-    }
-    .calc-box{background:#0b0e14;border:1px solid #252c38;border-radius:20px;padding:22px}
-    .calc-box label{display:block;font-size:13px;color:#9ca5b4;margin-bottom:8px}
-    .calc-box input{
-      width:100%;background:#161b24;border:1px solid #323b4b;color:white;
-      border-radius:12px;padding:14px 15px;font-size:18px;font-weight:800;outline:none
-    }
-    .result{margin-top:18px;padding-top:18px;border-top:1px solid #242c39}
-    .result-big{font-size:42px;font-weight:950;color:#fff;letter-spacing:-1.6px}
-    .result-note{color:#8f98a8;font-size:12px}
-    .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .pkg{position:relative}
-    .pkg.pop{border-color:rgba(255,122,26,.55)}
-    .tag{
-      position:absolute;top:16px;right:16px;border-radius:999px;padding:6px 9px;
-      background:rgba(255,122,26,.14);color:#ffb785;font-size:11px;font-weight:900
-    }
-    .pkg small{color:#8f98a8;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
-    .pkg h3{margin:7px 0 10px}
-    .price{font-size:42px;font-weight:950;letter-spacing:-2px;margin:10px 0 4px}
-    .once{color:#9ba3b3;font-size:13px}
-    .pkg ul{padding-left:19px;color:#ccd2dc;min-height:136px}
-    .pkg .btn{width:100%;margin-top:8px}
-    .industries{display:flex;flex-wrap:wrap;gap:10px}
-    .pill{border:1px solid #2d3543;background:#111720;color:#d7dce5;padding:10px 14px;border-radius:999px;font-size:14px}
-    .faq{display:grid;gap:12px;max-width:860px}
-    details{border:1px solid #28303e;border-radius:16px;background:#10151d;padding:18px 20px}
-    summary{cursor:pointer;font-weight:850}
-    details p{color:#aeb6c6;margin-bottom:2px}
-    .cta{
-      text-align:center;padding:48px 30px;border-radius:30px;
-      background:
-        radial-gradient(circle at 50% 120%, rgba(255,122,26,.28), transparent 48%),
-        #121720;
-      border:1px solid #2f3745
-    }
-    .cta p{color:#aeb6c6;max-width:690px;margin:0 auto 24px}
-    footer{padding:34px 0 110px;color:#777f8e;font-size:13px}
-    .footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #242b36;padding-top:24px}
-    .mobile-cta{
-      display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;padding:10px 14px;
-      background:rgba(9,11,16,.92);backdrop-filter:blur(14px);border-top:1px solid #2a313d
-    }
-    .mobile-cta .btn{width:100%}
-    .note-box{font-size:12px;color:#8f98a8;margin-top:13px}
-    @media(max-width:900px){
-      .nav-links a:not(.btn){display:none}
-      .hero{padding-top:56px}
-      .hero-grid,.calc{grid-template-columns:1fr}
-      .mock{max-width:620px}
-      .packages{grid-template-columns:1fr 1fr}
-    }
-    @media(max-width:640px){
-      .wrap{width:min(100% - 24px,1160px)}
-      .nav-in{height:64px}
-      .brand{font-size:21px}
-      .nav-links .btn{display:none}
-      h1{letter-spacing:-2.1px}
-      .lead{font-size:17px}
-      .hero-actions .btn{width:100%}
-      .trust-row{grid-template-columns:1fr}
-      .compare,.packages{grid-template-columns:1fr}
-      section{padding:58px 0}
-      .card{padding:22px}
-      .receipt{position:relative;right:auto;bottom:auto;width:100%;transform:none;margin-top:14px}
-      .mobile-cta{display:block}
-      footer{padding-bottom:100px}
-    }
+:root{color-scheme:light;--main:#5b2bc9;--deep:#35148a;--pop:#ffd23a;--mint:#93e3c6;--pale:#ebe3ff;--cream:#fff9ec;--ink:#1d1036;--wa:#137a41;--leaf:#46b96f;--big:'Lilita One','Arial Rounded MT Bold',Impact,sans-serif;--pen:Yellowtail,'Brush Script MT',cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+h1,h2,h3{font-family:var(--big);font-weight:400;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--ink)}
+.nav-in{height:74px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font:400 25px/1 var(--big);color:var(--main)}
+.brand-mark img{display:block;width:52px;height:52px;object-fit:contain;mix-blend-mode:multiply}
+.nav-links{display:flex;gap:4px;align-items:center;font-weight:900;font-size:16px}
+.nav-links a:not(.btn){padding:10px 12px;border-radius:99px}.nav-links a:not(.btn):hover{background:var(--pop)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;border:3px solid var(--ink);border-radius:99px;background:var(--pop);color:var(--ink);font:400 18px/1.1 var(--big);text-align:center;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn-primary{background:var(--wa);color:#fff}
+.hero{background:var(--mint);padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.eyebrow,.section-kicker{font:400 clamp(24px,3vw,32px)/1.1 var(--pen);text-transform:none}
+.eyebrow{text-transform:lowercase}.eyebrow span{display:none}
+h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02;margin:14px 0 18px;color:var(--main)}
+.hero h1 em{font-style:normal;color:var(--ink)}
+.lead{font-size:19px;font-weight:700;margin:0 0 26px;max-width:60ch}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.micro,.tiny,.note-box,.result-note,.once{font-size:15px}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.trust{padding:14px 16px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);line-height:1.3}
+.trust strong{display:block;font:400 23px/1.15 var(--big);color:var(--main)}.trust span{font-size:15px}
+.mock{position:relative;padding:22px;border-radius:30px;background:var(--main);border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
+.screen{border-radius:18px;background:#fff;border:3px solid var(--ink);padding:18px 18px 40px}
+.screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.screen-logo{font:400 22px/1 var(--big);color:var(--main)}
+.live{font-size:14px;background:var(--mint);padding:4px 10px;border-radius:99px;font-weight:900}
+.total{font:400 44px/1 var(--big);margin:8px 0}
+.bars{height:130px;display:flex;align-items:flex-end;gap:8px;margin:20px 0 10px}
+.bars i{flex:1;background:var(--pop);border:3px solid var(--ink);border-radius:8px 8px 0 0}
+.bars i:nth-child(1){height:36%}.bars i:nth-child(2){height:58%}.bars i:nth-child(3){height:44%}.bars i:nth-child(4){height:82%}.bars i:nth-child(5){height:70%}.bars i:nth-child(6){height:94%}.bars i:nth-child(7){height:76%}
+.receipt{position:absolute;right:14px;bottom:-34px;width:200px;background:#fff;border:3px solid var(--ink);padding:14px;transform:rotate(3deg);font-size:15px}
+.receipt hr{border:0;border-top:3px dashed var(--ink);margin:8px 0}
+section{padding:78px 0}
+section:nth-of-type(2){background:var(--pale)}section:nth-of-type(3){background:var(--pop)}section:nth-of-type(5){background:var(--mint)}
+h2{font-size:clamp(31px,4.4vw,48px);line-height:1.06;margin:8px 0 14px;color:var(--main)}
+.section-lead{max-width:62ch;margin:0 0 30px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:26px;box-shadow:0 7px 0 var(--ink)}
+.card.bad{background:#ffe9e2}
+.card h3{font-size:25px;line-height:1.15;margin:0 0 16px}
+.checks{display:grid;gap:13px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:11px;align-items:flex-start}
+.x,.ok{flex:0 0 28px;height:28px;border:3px solid var(--ink);border-radius:9px;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:900}
+.x{background:#ff8f6b}.ok{background:var(--leaf)}
+.calc{display:grid;grid-template-columns:1fr .9fr;gap:30px;align-items:center}
+.calc-box{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:24px;box-shadow:0 7px 0 var(--ink)}
+.calc-box label{display:block;font-weight:900;margin-bottom:8px}
+.calc-box input{width:100%;background:var(--cream);border:3px solid var(--ink);color:var(--ink);border-radius:16px;padding:12px 15px;font:900 19px Nunito,sans-serif}
+.result{margin-top:18px;padding-top:18px;border-top:3px dashed var(--ink)}
+.result-big{font:400 46px/1.1 var(--big);color:var(--main)}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}
+.pkg{position:relative;display:flex;flex-direction:column}
+.pkg.pop{background:var(--cream)}
+.tag{position:absolute;top:-16px;right:14px;border:3px solid var(--ink);border-radius:99px;padding:4px 13px;background:var(--mint);font-weight:900;font-size:15px}
+.pkg small{font-weight:900;font-size:15px}
+.pkg h3{margin:6px 0 8px;color:var(--main)}
+.price{font:400 44px/1 var(--big);margin:8px 0 4px}
+.pkg ul{padding-left:20px;flex:1}
+.pkg .btn{width:100%;margin-top:8px}
+.industries{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:3px solid var(--ink);background:#fff;padding:8px 16px;border-radius:99px;font-weight:900}
+.faq{display:grid;gap:14px;max-width:860px}
+details{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:15px 20px;box-shadow:0 5px 0 var(--ink)}
+summary{cursor:pointer;font:400 20px/1.25 var(--big)}
+details p{margin:10px 0 2px}
+.cta{text-align:center;padding:48px 26px;border-radius:32px;background:var(--main);color:#fff;border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
+.cta h2{color:#fff}.cta p{max-width:60ch;margin:0 auto 24px}
+footer{background:var(--ink);color:#fff;padding:34px 0 110px;font-size:15px}
+.footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mobile-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;padding:10px 14px 14px;background:#fff;border-top:3px solid var(--ink)}
+.mobile-cta .btn{width:100%}
+@media(max-width:900px){.nav-links a:not(.btn){display:none}.hero-grid,.calc{grid-template-columns:minmax(0,1fr)}.mock{max-width:620px}.packages{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.nav-links .btn{display:none}.hero-actions .btn{width:100%}.trust-row,.compare,.packages{grid-template-columns:minmax(0,1fr)}section{padding:60px 0}.receipt{position:static;width:100%;transform:none;margin-top:14px}.mobile-cta{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 
   <script type="application/ld+json">
@@ -238,7 +132,7 @@
   <nav class="nav">
     <div class="wrap nav-in">
       <a href="/" class="brand">
-        <span class="brand-mark"><img src="/assets/dyno-logo.jpg" alt="Logo DynoPOS"></span>
+        <span class="brand-mark"><img src="/assets/web/logo.webp" alt="Logo DynoPOS"></span>
         Dynopos
       </a>
       <div class="nav-links">
@@ -257,7 +151,7 @@
         <h1>POS sekali bayar.<br><em>Tak perlu subscription bulanan.</em></h1>
         <p class="lead">Beli sistem yang bantu anda berniaga — bukan bil yang datang setiap bulan. Dynopos siap dengan pemasangan, setup, training dan support.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/601111496842?text=Saya%20nak%20cadangan%20pakej%20Dynopos%20tanpa%20subscription" target="_blank" rel="noopener">💬 Dapatkan Cadangan Pakej</a>
+          <a class="btn btn-primary" href="https://wa.me/601111496842?text=Saya%20nak%20cadangan%20pakej%20Dynopos%20tanpa%20subscription" target="_blank" rel="noopener">Dapatkan Cadangan Pakej</a>
           <a class="btn btn-ghost" href="#harga">Lihat Harga ↓</a>
         </div>
         <div class="micro">Tiada kos untuk bertanya • Harga bergantung kepada pakej, lokasi & keperluan pemasangan</div>
@@ -338,7 +232,7 @@
           <div class="result">
             <div class="tiny">Jumlah selepas 36 bulan</div>
             <div id="threeYear" class="result-big">RM5,400</div>
-            <div id="vsBasic" style="font-weight:850;color:#55db99;margin-top:4px">RM4,050 lebih tinggi daripada Retail Basic RM1,350</div>
+            <div id="vsBasic" style="font-weight:850;color:#137a41;margin-top:4px">RM4,050 lebih tinggi daripada Retail Basic RM1,350</div>
             <div class="result-note">Perbandingan kasar berdasarkan nilai subscription yang anda masukkan. Caj hardware, pemasangan dan ciri vendor lain mungkin berbeza.</div>
           </div>
         </div>
@@ -432,7 +326,7 @@
           <small>Tak pasti?</small>
           <h3>Kami cadangkan ikut operasi kedai</h3>
           <div style="font-size:19px;font-weight:850;margin:18px 0 11px">Beritahu jenis bisnes, lokasi dan keperluan anda.</div>
-          <p style="color:#9ea7b6;min-height:136px">Team Dynopos akan cadangkan pakej yang sesuai — tanpa paksa anda ambil setup yang tak perlu.</p>
+          <p style="color:#1d1036;min-height:136px">Team Dynopos akan cadangkan pakej yang sesuai — tanpa paksa anda ambil setup yang tak perlu.</p>
           <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/601111496842?text=Saya%20tak%20pasti%20pakej%20mana%20sesuai.%20Boleh%20cadangkan%3F">Minta Cadangan</a>
         </article>
       </div>
@@ -494,7 +388,7 @@
         <div class="section-kicker">Sebelum anda bayar subscription lagi sebulan</div>
         <h2 style="max-width:760px;margin-left:auto;margin-right:auto">Tanya dulu berapa kos POS sekali bayar untuk kedai anda.</h2>
         <p>Beritahu jenis bisnes dan lokasi. Team Dynopos akan cadangkan setup yang sesuai dan harga sebenar sebelum anda buat keputusan.</p>
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/601111496842?text=Saya%20datang%20dari%20landing%20page%20POS%20tanpa%20subscription.%20Saya%20nak%20cadangan%20pakej.">💬 WhatsApp Dynopos Sekarang</a>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/601111496842?text=Saya%20datang%20dari%20landing%20page%20POS%20tanpa%20subscription.%20Saya%20nak%20cadangan%20pakej.">WhatsApp Dynopos Sekarang</a>
       </div>
     </div>
   </section>
@@ -507,7 +401,7 @@
   </footer>
 
   <div class="mobile-cta">
-    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/601111496842?text=Saya%20berminat%20dengan%20Dynopos%20POS%20tanpa%20subscription">💬 WhatsApp — Tanya Pakej</a>
+    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/601111496842?text=Saya%20berminat%20dengan%20Dynopos%20POS%20tanpa%20subscription">WhatsApp — Tanya Pakej</a>
   </div>
 
   <script>
@@ -526,13 +420,13 @@
       threeYear.textContent = money(total);
       if(diff > 0){
         vsBasic.textContent = money(diff) + ' lebih tinggi daripada Retail Basic RM1,350';
-        vsBasic.style.color = '#55db99';
+        vsBasic.style.color = '#137a41';
       } else if(diff < 0){
         vsBasic.textContent = money(Math.abs(diff)) + ' lebih rendah daripada Retail Basic RM1,350';
-        vsBasic.style.color = '#ffb785';
+        vsBasic.style.color = '#a3350c';
       } else {
         vsBasic.textContent = 'Sama dengan harga Retail Basic RM1,350';
-        vsBasic.style.color = '#d9dee8';
+        vsBasic.style.color = '#1d1036';
       }
     }
     monthly.addEventListener('input', calc);
